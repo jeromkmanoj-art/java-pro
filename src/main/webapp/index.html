@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frame & Lens | Auth Portal</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #090909;
+            color: #ffffff;
+        }
+
+        .app-container {
+            display: flex;
+            width: 880px;
+            height: 520px;
+            background-color: #1a1a1a;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+            border: 1px solid #262626;
+            position: relative;
+        }
+
+        .sidebar {
+            width: 32%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-color: #141414;
+            border-right: 1px solid #222;
+            z-index: 1;
+        }
+
+        .brand-title {
+            font-family: 'Georgia', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .brand-title span {
+            color: #d4a359;
+        }
+
+        .role-section {
+            margin-bottom: 20px;
+        }
+
+        .role-label {
+            font-size: 0.65rem;
+            color: #666;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .role-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .role-btn {
+            padding: 12px 20px;
+            border-radius: 4px;
+            border: 1px solid #2a2a2a;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .role-btn.active {
+            background-color: #d4a359;
+            color: #0d0d0d;
+            border-color: #d4a359;
+        }
+
+        .role-btn.inactive {
+            background-color: #0f0f0f;
+            color: #777;
+        }
+
+        .main-panel {
+            width: 68%;
+            background-color: #111111;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 70px;
+            position: relative;
+        }
+
+        .camera-overlay {
+            position: absolute;
+            left: -90px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 370px;
+            filter: drop-shadow(15px 20px 25px rgba(0, 0, 0, 0.85));
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 280px;
+            z-index: 3;
+        }
+
+        .form-header h2 {
+            font-family: 'Georgia', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+        }
+
+        .form-header p {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 16px;
+            background-color: #090909;
+            border: 1px solid #262626;
+            border-radius: 4px;
+            color: #ffffff;
+            font-size: 0.88rem;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: #d4a359;
+        }
+
+        .submit-btn {
+            padding: 12px;
+            background-color: #d4a359;
+            color: #0d0d0d;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        .toggle-link {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #888;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        .toggle-link span {
+            color: #d4a359;
+            text-decoration: underline;
+        }
+
+        .msg-display {
+            font-size: 0.8rem;
+            text-align: center;
+            min-height: 18px;
+        }
+
+        .msg-error { color: #e57373; }
+        .msg-success { color: #81c784; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="sidebar">
+            <div class="brand-title">Frame<span>&</span>Lens</div>
+            
+            <div class="role-section" id="roleContainer">
+                <span class="role-label">Portal Mode</span>
+                <div class="role-selector">
+                    <button type="button" id="btnUser" class="role-btn active" onclick="setRole('USER')">
+                        User <span>→</span>
+                    </button>
+                    <button type="button" id="btnAdmin" class="role-btn inactive" onclick="setRole('ADMIN')">
+                        Admin <span>→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-panel">
+            <img class="camera-overlay" src="https://pngimg.com/uploads/camera/camera_PNG7832.png" alt="Camera Product">
+
+            <!-- Sign In Form -->
+            <form id="loginForm" class="auth-form" onsubmit="event.preventDefault(); submitLogin();">
+                <div class="form-header">
+                    <h2>Sign In</h2>
+                    <p>Enter your credentials to continue</p>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="loginUsername" placeholder="Username (min. 3 characters)" required minlength="3" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <input type="password" id="loginPassword" placeholder="Password (min. 6 characters)" required minlength="6">
+                </div>
+
+                <button type="submit" class="submit-btn">Access Portal</button>
+                
+                <div class="toggle-link" id="registerToggle" onclick="switchMode('REGISTER')">
+                    Don't have an account? <span>Register</span>
+                </div>
+                
+                <div id="loginMsg" class="msg-display msg-error"></div>
+            </form>
+
+            <!-- Registration Form (Hidden by default) -->
+            <form id="registerForm" class="auth-form" style="display: none;" onsubmit="event.preventDefault(); submitRegister();">
+                <div class="form-header">
+                    <h2>Create Account</h2>
+                    <p>Register as a new member</p>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="regFullName" placeholder="Full Name" required autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <input type="text" id="regUsername" placeholder="Unique Username (min. 3 characters)" required minlength="3" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <input type="password" id="regPassword" placeholder="Create Password (min. 6 characters)" required minlength="6">
+                </div>
+
+                <button type="submit" class="submit-btn">Complete Register</button>
+                
+                <div class="toggle-link" onclick="switchMode('LOGIN')">
+                    Already registered? <span>Sign In</span>
+                </div>
+                
+                <div id="regMsg" class="msg-display"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="validation.js"></script>
+    <script>
+        let selectedRole = 'USER';
+
+        function setRole(role) {
+            selectedRole = role;
+            document.getElementById('btnUser').className = role === 'USER' ? 'role-btn active' : 'role-btn inactive';
+            document.getElementById('btnAdmin').className = role === 'ADMIN' ? 'role-btn active' : 'role-btn inactive';
+        }
+
+        function switchMode(mode) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const roleContainer = document.getElementById('roleContainer');
+
+            if (mode === 'REGISTER') {
+                loginForm.style.display = 'none';
+                registerForm.style.display = 'flex';
+                roleContainer.style.visibility = 'hidden'; // Registration is always for users
+            } else {
+                registerForm.style.display = 'none';
+                loginForm.style.display = 'flex';
+                roleContainer.style.visibility = 'visible';
+            }
+        }
+
+        async function submitLogin() {
+            const u = document.getElementById('loginUsername').value.trim();
+            const p = document.getElementById('loginPassword').value.trim();
+            const msg = document.getElementById('loginMsg');
+            msg.innerText = '';
+
+            if (!Validation.validateLogin(u, p, msg)) return;
+
+            try {
+                const res = await fetch('api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `username=${encodeURIComponent(u)}&password=${encodeURIComponent(p)}&role=${encodeURIComponent(selectedRole)}`
+                });
+
+                const data = await res.json();
+
+                if (data.status === 'success') {
+                    // Save authenticated profile in browser storage
+                    localStorage.setItem('activeUser', JSON.stringify(data.user));
+                    
+                    if (data.user.role === 'ADMIN') {
+                        window.location.href = 'admin.html';
+                    } else {
+                        window.location.href = 'user.html';
+                    }
+                } else {
+                    msg.innerText = data.message;
+                }
+            } catch (err) {
+                msg.innerText = 'Unable to connect to backend server.';
+            }
+        }
+
+        async function submitRegister() {
+            const fullName = document.getElementById('regFullName').value.trim();
+            const username = document.getElementById('regUsername').value.trim();
+            const password = document.getElementById('regPassword').value.trim();
+            const msg = document.getElementById('regMsg');
+
+            msg.className = 'msg-display';
+            msg.innerText = '';
+
+            if (!Validation.validateRegistration(fullName, username, password, msg)) return;
+
+            try {
+                const res = await fetch('api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `fullName=${encodeURIComponent(fullName)}&username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`
+                });
+
+                const data = await res.json();
+
+                if (data.status === 'success') {
+                    msg.className = 'msg-display msg-success';
+                    msg.innerText = data.message;
+                    setTimeout(() => switchMode('LOGIN'), 1500);
+                } else {
+                    msg.className = 'msg-display msg-error';
+                    msg.innerText = data.message;
+                }
+            } catch (err) {
+                msg.className = 'msg-display msg-error';
+                msg.innerText = 'Registration failed. Server error.';
+            }
+        }
+    </script>
+</body>
+</html>

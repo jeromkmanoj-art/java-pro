@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frame & Lens | Admin Portal</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        :root { 
+            --gold: #e2b86c; 
+            --gold-soft: #f6d99f; 
+            --ink: #0b0c10; 
+            --panel: rgba(22, 24, 31, .88); 
+            --line: rgba(255,255,255,.1); 
+            --muted: #9ca3b4; 
+        }
+        body { 
+            min-height: 100vh; 
+            background: radial-gradient(circle at 0 0, #33304b 0, transparent 31rem), radial-gradient(circle at 100% 10%, #3f2e19 0, transparent 28rem), var(--ink); 
+            color: #f7f4ee; 
+            padding: 34px; 
+        }
+        header { 
+            max-width: 1300px; 
+            margin: 0 auto 24px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 22px 26px; 
+            background: rgba(19,21,28,.75); 
+            border: 1px solid var(--line); 
+            border-radius: 18px; 
+            backdrop-filter: blur(14px); 
+        }
+        h1 { font-family: Georgia, serif; font-size: clamp(1.7rem, 4vw, 2.35rem); letter-spacing: -.04em; }
+        h1 span { color: var(--gold); }
+        .btn-logout { 
+            background: transparent; 
+            color: #f7f4ee; 
+            padding: 10px 16px; 
+            border: 1px solid var(--line); 
+            border-radius: 8px; 
+            font-weight: 700; 
+            cursor: pointer; 
+            transition: .2s ease; 
+        }
+        .btn-logout:hover { border-color: var(--gold); color: var(--gold-soft); }
+
+        /* TABS */
+        .admin-tabs {
+            max-width: 1300px;
+            margin: 0 auto 24px;
+            display: flex;
+            gap: 12px;
+        }
+        .tab-btn {
+            background: rgba(22, 24, 31, 0.7);
+            border: 1px solid var(--line);
+            color: var(--muted);
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+        }
+        .tab-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold-soft);
+        }
+        .tab-btn.active {
+            background: rgba(226, 184, 108, 0.12);
+            border-color: var(--gold);
+            color: #fff;
+        }
+        .tab-badge {
+            background: #252834;
+            color: var(--gold-soft);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active .tab-badge {
+            background: var(--gold);
+            color: #120e06;
+        }
+        .tab-badge.pulse {
+            animation: badgePulse 1.8s infinite;
+        }
+        @keyframes badgePulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(226,184,108,0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(226,184,108,0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(226,184,108,0); }
+        }
+
+        /* NEW BOOKING ALERT BANNER */
+        .new-booking-banner {
+            max-width: 1300px;
+            margin: 0 auto 24px;
+            background: linear-gradient(90deg, rgba(226, 184, 108, 0.22), rgba(30, 24, 16, 0.9));
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 20px rgba(226,184,108,0.25);
+            animation: slideDown 0.3s ease;
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .banner-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+        .banner-icon {
+            font-size: 1.3rem;
+            animation: bellRing 1.5s infinite;
+        }
+        @keyframes bellRing {
+            0%, 100% { transform: rotate(0); }
+            15% { transform: rotate(15deg); }
+            30% { transform: rotate(-15deg); }
+            45% { transform: rotate(10deg); }
+            60% { transform: rotate(-10deg); }
+            75% { transform: rotate(0); }
+        }
+        .btn-banner-view {
+            background: var(--gold);
+            color: #120e06;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+        }
+        .btn-banner-close {
+            background: transparent;
+            border: none;
+            color: #aaa;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-left: 6px;
+        }
+
+        /* INVENTORY DASHBOARD */
+        .dashboard { 
+            max-width: 1300px; 
+            margin: 0 auto; 
+            display: grid; 
+            grid-template-columns: minmax(280px, 370px) 1fr; 
+            align-items: start; 
+            gap: 30px; 
+        }
+        .form-card { 
+            position: sticky; 
+            top: 24px; 
+            background: var(--panel); 
+            border: 1px solid var(--line); 
+            padding: 28px; 
+            border-radius: 16px; 
+            box-shadow: 0 25px 70px rgba(0,0,0,.24); 
+        }
+        .form-card h2 { font-family: Georgia, serif; font-size: 1.45rem; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-size: .7rem; color: var(--muted); margin-bottom: 8px; letter-spacing: .13em; font-weight: 700; text-transform: uppercase; }
+        input[type="text"], input[type="url"], input[type="number"], select { 
+            width: 100%; 
+            padding: 12px 13px; 
+            background: #101217; 
+            border: 1px solid #333844; 
+            color: #fff; 
+            border-radius: 8px; 
+            outline: none; 
+            transition: border-color .2s, box-shadow .2s; 
+        }
+        input:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(226,184,108,.14); }
+        .btn-add { 
+            background: linear-gradient(135deg, var(--gold-soft), #c58d40); 
+            color: #201608; 
+            border: none; 
+            border-radius: 8px; 
+            padding: 13px; 
+            width: 100%; 
+            font-weight: 800; 
+            cursor: pointer; 
+            letter-spacing: .06em; 
+            text-transform: uppercase; 
+            margin-top: 8px; 
+            transition: transform .2s, box-shadow .2s; 
+        }
+        .btn-add:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(199,144,65,.23); }
+        .btn-cancel, .btn-edit { 
+            background: transparent; 
+            color: var(--gold-soft); 
+            border: 1px solid rgba(226,184,108,.55); 
+            border-radius: 7px; 
+            padding: 9px 13px; 
+            font-weight: 700; 
+            cursor: pointer; 
+            text-transform: uppercase; 
+            letter-spacing: .06em; 
+            font-size: .68rem; 
+            transition: .2s ease; 
+        }
+        .btn-cancel:hover, .btn-edit:hover { background: rgba(226,184,108,.12); border-color: var(--gold); }
+        .btn-cancel { width: 100%; margin-top: 10px; display: none; }
+        .inventory-panel { min-width: 0; }
+        .inventory-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 4px 0 20px; }
+        .inventory-title { display: flex; align-items: center; gap: 12px; font-family: Georgia, serif; font-size: 1.7rem; font-weight: 400; }
+        .inventory-title::before { content: ''; width: 28px; height: 2px; background: var(--gold); }
+        .filter-select { width: auto; min-width: 145px; padding: 9px 34px 9px 12px; color: var(--gold-soft); font-size: .72rem; letter-spacing: .06em; font-weight: 700; text-transform: uppercase; cursor: pointer; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+        .item-card { 
+            position: relative; 
+            overflow: hidden; 
+            min-height: 194px; 
+            background: linear-gradient(145deg, rgba(32,35,45,.95), rgba(16,18,23,.95)); 
+            border: 1px solid var(--line); 
+            border-radius: 13px; 
+            transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; 
+        }
+        .item-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--gold), transparent); opacity: .8; }
+        .item-card:hover { transform: translateY(-4px); border-color: rgba(226,184,108,.45); box-shadow: 0 16px 35px rgba(0,0,0,.26); }
+        .item-image { width: 100%; height: 126px; display: block; object-fit: cover; background: #101217; border-bottom: 1px solid var(--line); }
+        .item-content { padding: 18px 20px 20px; }
+        .item-card h3 { font-size: 1.05rem; line-height: 1.35; padding-right: 8px; }
+        .category-tag { font-size: .66rem; color: var(--gold); letter-spacing: .12em; font-weight: 700; text-transform: uppercase; margin-top: 10px; display: block; }
+        .card-actions { margin-top: 17px; }
+
+        /* BOOKINGS PANEL */
+        .bookings-panel { max-width: 1300px; margin: 0 auto; }
+        .stats-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+            gap: 18px; 
+            margin-bottom: 24px; 
+        }
+        .stat-card { 
+            background: var(--panel); 
+            border: 1px solid var(--line); 
+            border-radius: 14px; 
+            padding: 20px 22px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); 
+        }
+        .stat-card-title { 
+            font-size: 0.72rem; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            color: var(--muted); 
+            margin-bottom: 6px; 
+            font-weight: 700; 
+        }
+        .stat-card-val { 
+            font-size: 1.75rem; 
+            font-family: Georgia, serif; 
+            color: #fff; 
+            font-weight: 700; 
+        }
+        .stat-card-val span { color: var(--gold); }
+
+        .bookings-toolbar { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            gap: 16px; 
+            margin-bottom: 20px; 
+            flex-wrap: wrap; 
+        }
+        .bookings-heading { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            font-family: Georgia, serif; 
+            font-size: 1.6rem; 
+            font-weight: 400; 
+        }
+        .bookings-heading::before { content: ''; width: 24px; height: 2px; background: var(--gold); }
+
+        .booking-cards-list { display: flex; flex-direction: column; gap: 18px; }
+        .history-panel { max-width: 1300px; margin: 0 auto; }
+        .history-table-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+        .history-table { width: 100%; border-collapse: collapse; min-width: 900px; }
+        .history-table th, .history-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: .84rem; }
+        .history-table th { color: var(--gold-soft); font-size: .7rem; text-transform: uppercase; letter-spacing: .07em; }
+        .history-table td { color: #eee; }
+        .history-empty { padding: 36px; color: var(--muted); text-align: center; }
+        .history-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .history-tools input, .history-tools select { background: #13151b; border: 1px solid var(--line); border-radius: 7px; padding: 9px 11px; color: #fff; }
+        .history-tools input[type="search"] { min-width: 210px; }
+        .history-export { border: 1px solid var(--gold); border-radius: 7px; padding: 9px 13px; background: rgba(226,184,108,.12); color: var(--gold-soft); font-weight: 700; cursor: pointer; }
+        .booking-card { 
+            background: var(--panel); 
+            border: 1px solid var(--line); 
+            border-radius: 14px; 
+            padding: 22px 24px; 
+            transition: all 0.2s ease; 
+            position: relative; 
+            overflow: hidden; 
+        }
+        .booking-card:hover { 
+            border-color: rgba(226, 184, 108, 0.4); 
+            box-shadow: 0 12px 35px rgba(0,0,0,0.3); 
+        }
+        .booking-card-top { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 1px solid var(--line); 
+            padding-bottom: 14px; 
+            margin-bottom: 16px; 
+            flex-wrap: wrap; 
+            gap: 10px; 
+        }
+        .booking-ref-badge { 
+            font-size: 0.95rem; 
+            font-weight: 800; 
+            color: var(--gold); 
+            letter-spacing: 0.5px; 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+        }
+        .booking-date-badge { font-size: 0.78rem; color: var(--muted); }
+        .booking-grid { 
+            display: grid; 
+            grid-template-columns: 1.2fr 1.6fr 1fr; 
+            gap: 24px; 
+            align-items: start; 
+        }
+        @media (max-width: 900px) { .booking-grid { grid-template-columns: 1fr; } }
+        
+        .customer-info-box h4, .booking-items-box h4, .booking-action-box h4 { 
+            font-size: 0.7rem; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            color: var(--muted); 
+            margin-bottom: 10px; 
+            font-weight: 700; 
+        }
+        .cust-name { font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 6px; }
+        .contact-link { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 6px; 
+            color: var(--gold-soft); 
+            text-decoration: none; 
+            font-size: 0.85rem; 
+            margin-bottom: 4px; 
+            transition: color 0.2s; 
+        }
+        .contact-link:hover { color: #fff; text-decoration: underline; }
+        .cust-notes { 
+            margin-top: 8px; 
+            font-size: 0.8rem; 
+            color: #aaa; 
+            background: #101217; 
+            padding: 8px 12px; 
+            border-radius: 6px; 
+            border: 1px solid #282a32; 
+        }
+
+        .booking-item-chip { 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            background: #111318; 
+            border: 1px solid #242730; 
+            border-radius: 8px; 
+            padding: 8px 12px; 
+            margin-bottom: 8px; 
+        }
+        .item-thumb { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; background: #000; flex-shrink: 0; }
+        .chip-name { font-size: 0.85rem; font-weight: 600; color: #eee; }
+        .chip-price { font-size: 0.75rem; color: var(--muted); }
+
+        .booking-total-box { 
+            background: #12141a; 
+            border: 1px solid #282a34; 
+            border-radius: 8px; 
+            padding: 12px 14px; 
+            margin-bottom: 12px; 
+        }
+        .total-price-large { font-size: 1.3rem; font-weight: 800; color: var(--gold); }
+
+        .status-badge { 
+            display: inline-block; 
+            padding: 5px 12px; 
+            border-radius: 20px; 
+            font-size: 0.7rem; 
+            font-weight: 800; 
+            letter-spacing: 0.5px; 
+            text-transform: uppercase; 
+        }
+        .status-badge.CONFIRMED { background: rgba(226, 184, 108, 0.2); color: var(--gold); border: 1px solid rgba(226,184,108,0.5); }
+        .status-badge.COLLECTED { background: rgba(70, 180, 255, 0.18); color: #7ad1ff; border: 1px solid rgba(70,180,255,0.4); }
+        .status-badge.RETURNED { background: rgba(80, 215, 120, 0.18); color: #6be394; border: 1px solid rgba(80,215,120,0.4); }
+        .status-badge.CANCELLED { background: rgba(255, 90, 90, 0.18); color: #ff7d7d; border: 1px solid rgba(255,90,90,0.4); }
+
+        .status-selector { 
+            width: 100%; 
+            padding: 10px 12px; 
+            background: #141720; 
+            border: 1px solid #333848; 
+            color: #fff; 
+            border-radius: 8px; 
+            font-size: 0.82rem; 
+            font-weight: 700; 
+            cursor: pointer; 
+            margin-top: 8px; 
+        }
+        .status-selector:focus { border-color: var(--gold); }
+
+        @media (max-width: 800px) { 
+            body { padding: 18px; } 
+            header { padding: 18px; margin-bottom: 20px; } 
+            .dashboard { grid-template-columns: 1fr; gap: 28px; } 
+            .form-card { position: static; max-width: none; } 
+        }
+        @media (max-width: 440px) { 
+            .inventory-heading, .bookings-toolbar { align-items: flex-start; flex-direction: column; } 
+            .filter-select { width: 100%; } 
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Frame<span>&</span>Lens Admin</h1>
+        <button class="btn-logout" onclick="logout()">Sign Out</button>
+    </header>
+
+    <!-- ADMIN TABS -->
+    <div class="admin-tabs">
+        <button id="tabInventoryBtn" class="tab-btn active" onclick="switchAdminTab('inventory')" type="button">
+            <span>📦 Equipment Inventory</span>
+            <span class="tab-badge" id="inventoryCountBadge">0</span>
+        </button>
+        <button id="tabBookingsBtn" class="tab-btn" onclick="switchAdminTab('bookings')" type="button">
+            <span>📋 Customer Bookings</span>
+            <span class="tab-badge" id="bookingsCountBadge">0</span>
+        </button>
+        <button id="tabHistoryBtn" class="tab-btn" onclick="switchAdminTab('history')" type="button"><span>History &amp; Turnover</span></button>
+    </div>
+
+    <!-- NEW BOOKING ALERT BANNER -->
+    <div id="newBookingAlert" class="new-booking-banner" style="display:none;">
+        <div class="banner-content">
+            <span class="banner-icon">🔔</span>
+            <span id="newBookingAlertText">New booking received!</span>
+        </div>
+        <div style="display:flex; align-items:center;">
+            <button class="btn-banner-view" onclick="switchAdminTab('bookings')" type="button">View Bookings</button>
+            <button class="btn-banner-close" onclick="dismissBookingAlert()" type="button" title="Dismiss">✕</button>
+        </div>
+    </div>
+
+    <!-- VIEW 1: INVENTORY MANAGEMENT -->
+    <main class="dashboard" id="inventorySection">
+        <div class="form-card">
+            <h2 id="formTitle" style="margin-bottom: 15px; font-weight: 400;">Add New Equipment</h2>
+            <form id="addForm" onsubmit="event.preventDefault(); addEquipment();">
+                <div class="form-group">
+                    <label>Item Name</label>
+                    <input type="text" id="name" required placeholder="e.g. Sony FX3">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="category" required>
+                        <option value="Cameras">Cameras</option>
+                        <option value="Lenses">Lenses</option>
+                        <option value="Lighting">Lighting</option>
+                        <option value="Tripods">Tripods</option>
+                        <option value="Audio">Audio</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Photo URL</label>
+                    <input type="url" id="imageUrl" placeholder="https://example.com/camera.jpg">
+                </div>
+                <div class="form-group">
+                    <label>Daily Price (INR)</label>
+                    <input type="number" id="price" required placeholder="100">
+                </div>
+                <div class="form-group">
+                    <label>Availability</label>
+                    <select id="availability" required>
+                        <option value="false">Available (users can reserve)</option>
+                        <option value="true">Unavailable</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-add" id="submitButton">Add Equipment</button>
+                <button type="button" class="btn-cancel" id="cancelEditButton" onclick="cancelEdit()">Cancel Edit</button>
+            </form>
+        </div>
+
+        <section class="inventory-panel">
+            <div class="inventory-heading">
+                <h2 class="inventory-title">Current Inventory</h2>
+                <select id="inventoryFilter" class="filter-select" aria-label="Filter inventory by category">
+                    <option value="All">All Equipment</option>
+                    <option value="Cameras">Cameras</option>
+                    <option value="Lenses">Lenses</option>
+                    <option value="Lighting">Lighting</option>
+                    <option value="Tripods">Tripods</option>
+                    <option value="Audio">Audio</option>
+                </select>
+            </div>
+            <div class="grid" id="adminCatalog"></div>
+        </section>
+    </main>
+
+    <!-- VIEW 2: BOOKINGS & ORDERS -->
+    <main class="bookings-panel" id="bookingsSection" style="display: none;">
+        <!-- METRICS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-card-title">Total Bookings</div>
+                <div class="stat-card-val" id="statTotalBookings">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-title">Active / Confirmed</div>
+                <div class="stat-card-val"><span id="statActiveBookings">0</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-title">Total Revenue (INR)</div>
+                <div class="stat-card-val" id="statTotalRevenue">₹0</div>
+            </div>
+        </div>
+
+        <div class="bookings-toolbar">
+            <h2 class="bookings-heading">Customer Equipment Bookings</h2>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <select id="bookingFilter" class="filter-select" onchange="renderBookings()" style="min-width: 170px;">
+                    <option value="All">All Statuses</option>
+                    <option value="CONFIRMED">Confirmed</option>
+                    <option value="COLLECTED">Collected</option>
+                    <option value="RETURNED">Returned</option>
+                    <option value="CANCELLED">Cancelled</option>
+                </select>
+                <button class="btn-edit" onclick="loadBookings(true)" type="button" style="padding: 10px 14px;">🔄 Refresh</button>
+            </div>
+        </div>
+
+        <div class="booking-cards-list" id="bookingsListContainer">
+            <!-- Populated dynamically -->
+        </div>
+    </main>
+
+    <main class="history-panel" id="historySection" style="display:none;">
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-card-title">Non-cancelled Turnover</div><div class="stat-card-val" id="historyTurnover">₹0</div></div>
+            <div class="stat-card"><div class="stat-card-title">Completed Turnover</div><div class="stat-card-val" id="historyCompleted">₹0</div></div>
+            <div class="stat-card"><div class="stat-card-title">Active Booking Value</div><div class="stat-card-val" id="historyActiveValue">₹0</div></div>
+            <div class="stat-card"><div class="stat-card-title">Bookings / Cancelled</div><div class="stat-card-val"><span id="historyBookingCount">0</span> / <span id="historyCancelledCount">0</span></div></div>
+        </div>
+        <div class="bookings-toolbar">
+            <h2 class="bookings-heading">Booking &amp; Rental History</h2>
+            <div class="history-tools">
+                <input id="historySearch" type="search" placeholder="Search customer, phone, email or ID" aria-label="Search history">
+                <input id="historyFrom" type="date" aria-label="From date">
+                <input id="historyTo" type="date" aria-label="To date">
+                <select id="historyStatus" aria-label="Filter history by status"><option value="All">All statuses</option><option>CONFIRMED</option><option>COLLECTED</option><option>RETURNED</option><option>CANCELLED</option></select>
+                <button class="history-export" onclick="exportHistoryCsv()" type="button">Export CSV</button>
+                <button class="btn-edit" onclick="loadBookings(true)" type="button" style="padding:10px 14px;">Refresh</button>
+            </div>
+        </div>
+        <div class="history-table-wrap"><table class="history-table"><thead><tr><th>Booking</th><th>Date</th><th>Customer</th><th>Contact</th><th>Equipment</th><th>Days</th><th>Status</th><th>Amount</th></tr></thead><tbody id="historyTableBody"></tbody></table></div>
+    </main>
+
+    <script>
+        const activeUserData = localStorage.getItem('activeUser');
+        if (!activeUserData || JSON.parse(activeUserData).role !== 'ADMIN') {
+            window.location.href = 'index.html';
+        }
+
+        async function logout() {
+            try { await fetch('api/logout', { method: 'POST', credentials: 'same-origin' }); } catch (error) { console.warn('Server logout failed:', error); }
+            localStorage.removeItem('activeUser');
+            window.location.href = 'index.html';
+        }
+
+        let adminEquipment = [];
+        let adminBookings = [];
+        let catalogLoading = false;
+        let bookingsLoading = false;
+        let knownBookingIds = new Set();
+        let initialLoadDone = false;
+        let activeTab = 'inventory';
+
+        const rupeeFormatter = new Intl.NumberFormat('en-IN', {
+            style: 'currency',
+            currency: 'INR',
+            maximumFractionDigits: 0
+        });
+
+        const stockImages = [
+            'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=600&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?q=80&w=600&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1512790182412-b19e6d62bc39?q=80&w=600&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1617005082133-548c4dd27f35?q=80&w=600&auto=format&fit=crop'
+        ];
+
+        // TAB SWITCHING
+        function switchAdminTab(tab) {
+            activeTab = tab;
+            const invBtn = document.getElementById('tabInventoryBtn');
+            const bkgBtn = document.getElementById('tabBookingsBtn');
+            const historyBtn = document.getElementById('tabHistoryBtn');
+            const invSec = document.getElementById('inventorySection');
+            const bkgSec = document.getElementById('bookingsSection');
+            const historySec = document.getElementById('historySection');
+
+            invBtn.classList.toggle('active', tab === 'inventory');
+            bkgBtn.classList.toggle('active', tab === 'bookings');
+            historyBtn.classList.toggle('active', tab === 'history');
+            invSec.style.display = tab === 'inventory' ? 'grid' : 'none';
+            bkgSec.style.display = tab === 'bookings' ? 'block' : 'none';
+            historySec.style.display = tab === 'history' ? 'block' : 'none';
+            if (tab === 'bookings') {
+                document.getElementById('bookingsCountBadge').classList.remove('pulse');
+                dismissBookingAlert();
+                renderBookings();
+            } else if (tab === 'history') {
+                renderHistory();
+            }
+        }
+
+        function dismissBookingAlert() {
+            const el = document.getElementById('newBookingAlert');
+            if (el) el.style.display = 'none';
+        }
+
+        // PLAY AUDIO NOTIFICATION (Web Audio API Synthesizer)
+        function playNotificationChime() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const now = ctx.currentTime;
+                
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(587.33, now); // D5
+                osc.frequency.setValueAtTime(880.00, now + 0.12); // A5
+
+                gain.gain.setValueAtTime(0, now);
+                gain.gain.linearRampToValueAtTime(0.25, now + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+
+                osc.start(now);
+                osc.stop(now + 0.5);
+            } catch (e) {
+                // Audio autoplay might be blocked
+            }
+        }
+
+        // INVENTORY MANAGEMENT
+        async function loadAdminCatalog() {
+            if (catalogLoading) return;
+            catalogLoading = true;
+            try {
+                const res = await fetch('api/cameras');
+                if (!res.ok) throw new Error('Inventory request failed.');
+                adminEquipment = await res.json();
+                document.getElementById('inventoryCountBadge').innerText = adminEquipment.length;
+                renderAdminCatalog();
+            } catch (error) {
+                console.error('Failed to load inventory:', error);
+            } finally {
+                catalogLoading = false;
+            }
+        }
+
+        function renderAdminCatalog() {
+            const container = document.getElementById('adminCatalog');
+            container.innerHTML = '';
+            const selectedCategory = document.getElementById('inventoryFilter').value;
+            const cameras = selectedCategory === 'All'
+                ? adminEquipment
+                : adminEquipment.filter(camera => camera.category === selectedCategory);
+
+            if (cameras.length === 0) {
+                container.innerHTML = '<p style="color:#9ca3b4; grid-column:1 / -1; padding:20px 0;">No equipment found in this category.</p>';
+                return;
+            }
+
+            cameras.forEach(c => {
+                const imageSrc = c.imageUrl || stockImages[(c.id - 1) % stockImages.length];
+                container.innerHTML += `
+                    <div class="item-card">
+                        <img class="item-image" src="${imageSrc}" alt="${c.name}">
+                        <div class="item-content">
+                            <h3>${c.name}</h3>
+                            <span class="category-tag">${c.category || 'Cameras'}</span>
+                            <p style="color:#fff; margin-top:5px; font-weight: bold;">${rupeeFormatter.format(c.price)}/day</p>
+                            <p style="color:#666; font-size:0.8rem; margin-top:5px;">Status: ${c.isRented ? 'Unavailable / Rented' : 'Available'}</p>
+                            <div class="card-actions">
+                                <button class="btn-edit" type="button" onclick="editEquipment(${c.id})">Edit</button>
+                            </div>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        let editingId = null;
+
+        async function addEquipment() {
+            const name = document.getElementById('name').value;
+            const price = document.getElementById('price').value;
+            const category = document.getElementById('category').value;
+            const imageUrl = document.getElementById('imageUrl').value.trim();
+            const availability = document.getElementById('availability').value;
+            const desiredIsRented = availability === 'true';
+            const formData = `name=${encodeURIComponent(name)}&price=${encodeURIComponent(price)}&category=${encodeURIComponent(category)}&imageUrl=${encodeURIComponent(imageUrl)}&isRented=${encodeURIComponent(availability)}`;
+
+            const response = await fetch('api/cameras', {
+                method: editingId === null ? 'POST' : 'PUT',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: editingId === null ? formData : `id=${editingId}&${formData}`
+            });
+
+            if (!response.ok) {
+                alert('Unable to save this equipment. Please try again.');
+                return;
+            }
+
+            cancelEdit();
+            await loadAdminCatalog();
+        }
+
+        async function editEquipment(id) {
+            const equipment = adminEquipment.find(camera => camera.id === id);
+            if (!equipment) return;
+
+            editingId = id;
+            document.getElementById('name').value = equipment.name;
+            document.getElementById('price').value = equipment.price;
+            document.getElementById('category').value = equipment.category || 'Cameras';
+            document.getElementById('imageUrl').value = equipment.imageUrl || '';
+            document.getElementById('availability').value = String(Boolean(equipment.isRented));
+            document.getElementById('formTitle').textContent = 'Edit Equipment';
+            document.getElementById('submitButton').textContent = 'Save Changes';
+            document.getElementById('cancelEditButton').style.display = 'block';
+            document.getElementById('name').focus();
+        }
+
+        function cancelEdit() {
+            editingId = null;
+            document.getElementById('addForm').reset();
+            document.getElementById('formTitle').textContent = 'Add New Equipment';
+            document.getElementById('submitButton').textContent = 'Add Equipment';
+            document.getElementById('cancelEditButton').style.display = 'none';
+        }
+
+        // BOOKINGS MANAGEMENT
+        async function loadBookings(isManual = false) {
+            if (bookingsLoading) return;
+            bookingsLoading = true;
+            try {
+                const res = await fetch('api/bookings');
+                if (!res.ok) throw new Error('Bookings request failed.');
+                const data = await res.json();
+                
+                // Check for newly arrived bookings
+                if (initialLoadDone) {
+                    const newBookings = data.filter(b => !knownBookingIds.has(b.id));
+                    if (newBookings.length > 0) {
+                        const latest = newBookings[0];
+                        const alertBox = document.getElementById('newBookingAlert');
+                        const alertText = document.getElementById('newBookingAlertText');
+                        alertText.innerHTML = `<strong>New Booking Alert!</strong> #${latest.id} received from <strong>${latest.customerName}</strong> (📞 ${latest.phone}) for ${latest.items ? latest.items.length : 1} item(s) • Total: <strong>${rupeeFormatter.format(latest.totalAmount)}</strong>`;
+                        alertBox.style.display = 'flex';
+                        
+                        document.getElementById('bookingsCountBadge').classList.add('pulse');
+                        playNotificationChime();
+                    }
+                }
+
+                adminBookings = data;
+                knownBookingIds = new Set(data.map(b => b.id));
+                initialLoadDone = true;
+
+                document.getElementById('bookingsCountBadge').innerText = adminBookings.length;
+                updateBookingStats();
+
+                if (activeTab === 'bookings' || isManual) {
+                    renderBookings();
+                }
+                if (activeTab === 'history' || isManual) renderHistory();
+            } catch (err) {
+                console.error('Failed to load bookings:', err);
+            } finally {
+                bookingsLoading = false;
+            }
+        }
+
+        function updateBookingStats() {
+            const total = adminBookings.length;
+            const active = adminBookings.filter(b => b.status === 'CONFIRMED' || b.status === 'COLLECTED').length;
+            const revenue = adminBookings
+                .filter(b => b.status !== 'CANCELLED')
+                .reduce((sum, b) => sum + Number(b.totalAmount || 0), 0);
+
+            document.getElementById('statTotalBookings').innerText = total;
+            document.getElementById('statActiveBookings').innerText = active;
+            document.getElementById('statTotalRevenue').innerText = rupeeFormatter.format(revenue);
+        }
+
+        function getHistoryRows() {
+            const query = document.getElementById('historySearch').value.trim().toLowerCase();
+            const from = document.getElementById('historyFrom').value;
+            const to = document.getElementById('historyTo').value;
+            const status = document.getElementById('historyStatus').value;
+            return adminBookings.filter(b => {
+                const date = String(b.createdAt || '').slice(0, 10);
+                const matchesQuery = !query || [b.id, b.customerName, b.email, b.phone].some(value => String(value || '').toLowerCase().includes(query));
+                return matchesQuery && (status === 'All' || b.status === status) && (!from || date >= from) && (!to || date <= to);
+            });
+        }
+
+        function renderHistory() {
+            const rows = getHistoryRows();
+            const sum = predicate => rows.filter(predicate).reduce((total, booking) => total + Number(booking.totalAmount || 0), 0);
+            document.getElementById('historyTurnover').textContent = rupeeFormatter.format(sum(b => b.status !== 'CANCELLED'));
+            document.getElementById('historyCompleted').textContent = rupeeFormatter.format(sum(b => b.status === 'RETURNED'));
+            document.getElementById('historyActiveValue').textContent = rupeeFormatter.format(sum(b => b.status === 'CONFIRMED' || b.status === 'COLLECTED'));
+            document.getElementById('historyBookingCount').textContent = rows.length;
+            document.getElementById('historyCancelledCount').textContent = rows.filter(b => b.status === 'CANCELLED').length;
+            const body = document.getElementById('historyTableBody');
+            if (!rows.length) {
+                body.innerHTML = '<tr><td class="history-empty" colspan="8">No booking history matches these filters.</td></tr>';
+                return;
+            }
+            body.innerHTML = rows.map(b => `<tr><td>#BK-${b.id}</td><td>${escapeHtml(b.createdAt || '—')}</td><td>${escapeHtml(b.customerName || '')}</td><td>${escapeHtml(b.phone || '')}<br>${escapeHtml(b.email || '')}</td><td>${(b.items || []).map(item => escapeHtml(item.name)).join(', ') || '—'}</td><td>${Number(b.rentalDays) || 1}</td><td><span class="status-badge ${escapeHtml(b.status || '')}">${escapeHtml(b.status || 'UNKNOWN')}</span></td><td>${rupeeFormatter.format(Number(b.totalAmount || 0))}</td></tr>`).join('');
+        }
+
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+        }
+
+        function exportHistoryCsv() {
+            const columns = ['Booking ID', 'Date', 'Customer', 'Email', 'Phone', 'Equipment', 'Rental Days', 'Status', 'Amount INR', 'Notes'];
+            const records = getHistoryRows().map(b => [b.id, b.createdAt, b.customerName, b.email, b.phone, (b.items || []).map(item => item.name).join('; '), b.rentalDays, b.status, b.totalAmount, b.notes]);
+            const csv = [columns, ...records].map(row => row.map(value => `"${String(value ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+            const url = URL.createObjectURL(new Blob(['\ufeff' + csv], {type:'text/csv;charset=utf-8'}));
+            const link = document.createElement('a'); link.href = url; link.download = 'camera-rental-history.csv'; link.click(); URL.revokeObjectURL(url);
+        }
+
+        function renderBookings() {
+            const container = document.getElementById('bookingsListContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const filterStatus = document.getElementById('bookingFilter').value;
+            const filtered = filterStatus === 'All'
+                ? adminBookings
+                : adminBookings.filter(b => b.status === filterStatus);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div style="background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:48px 20px; text-align:center; color:var(--muted);">
+                        <div style="font-size:2.5rem; margin-bottom:12px;">📋</div>
+                        <h3 style="color:#fff; font-size:1.15rem; margin-bottom:6px;">No bookings found</h3>
+                        <p style="font-size:0.85rem;">When customers place rental bookings through the user dashboard, they appear here live.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(b => {
+                const itemsHtml = (b.items || []).map((item, idx) => {
+                    const thumb = item.imageUrl || stockImages[idx % stockImages.length];
+                    return `
+                        <div class="booking-item-chip">
+                            <img src="${thumb}" alt="${item.name}" class="item-thumb">
+                            <div>
+                                <div class="chip-name">${item.name}</div>
+                                <div class="chip-price">${item.category || 'Gear'} • ${rupeeFormatter.format(item.dailyPrice)}/day</div>
+                            </div>
+                        </div>`;
+                }).join('') || '<p style="color:#666; font-size:0.8rem;">No item details available.</p>';
+
+                return `
+                    <article class="booking-card">
+                        <div class="booking-card-top">
+                            <div class="booking-ref-badge">
+                                <span>#BK-${b.id}</span>
+                                <span class="status-badge ${b.status}">${b.status}</span>
+                            </div>
+                            <div class="booking-date-badge">Booked: ${b.createdAt || 'Just now'}</div>
+                        </div>
+
+                        <div class="booking-grid">
+                            <!-- Customer Details -->
+                            <div class="customer-info-box">
+                                <h4>Customer Details</h4>
+                                <div class="cust-name">${b.customerName}</div>
+                                <div><a href="tel:${b.phone}" class="contact-link">📞 ${b.phone}</a></div>
+                                <div><a href="mailto:${b.email}" class="contact-link">✉️ ${b.email}</a></div>
+                                ${b.notes ? `<div class="cust-notes"><strong>Notes:</strong> ${b.notes}</div>` : ''}
+                            </div>
+
+                            <!-- Equipment List -->
+                            <div class="booking-items-box">
+                                <h4>Equipment Reserved (${(b.items || []).length} item${(b.items || []).length === 1 ? '' : 's'})</h4>
+                                ${itemsHtml}
+                            </div>
+
+                            <!-- Financials & Status Controls -->
+                            <div class="booking-action-box">
+                                <h4>Rental & Status</h4>
+                                <div class="booking-total-box">
+                                    <div style="font-size:0.75rem; color:#888; text-transform:uppercase;">Duration & Total</div>
+                                    <div style="font-size:0.88rem; color:#eee; margin:2px 0;">${b.rentalDays} Day(s)</div>
+                                    <div class="total-price-large">${rupeeFormatter.format(b.totalAmount)}</div>
+                                </div>
+
+                                <label style="font-size:0.68rem; color:#888; text-transform:uppercase;">Update Booking Status</label>
+                                <select class="status-selector" onchange="updateBookingStatus(${b.id}, this.value)">
+                                    <option value="CONFIRMED" ${b.status === 'CONFIRMED' ? 'selected' : ''}>🟡 Confirmed</option>
+                                    <option value="COLLECTED" ${b.status === 'COLLECTED' ? 'selected' : ''}>🔵 Equipment Collected</option>
+                                    <option value="RETURNED" ${b.status === 'RETURNED' ? 'selected' : ''}>🟢 Returned &amp; Completed</option>
+                                    <option value="CANCELLED" ${b.status === 'CANCELLED' ? 'selected' : ''}>🔴 Cancelled</option>
+                                </select>
+                            </div>
+                        </div>
+                    </article>`;
+            }).join('');
+        }
+
+        async function updateBookingStatus(bookingId, newStatus) {
+            try {
+                const res = await fetch('api/bookings', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `id=${bookingId}&status=${encodeURIComponent(newStatus)}`
+                });
+
+                const data = await res.json();
+                if (res.ok && data.status === 'success') {
+                    // Also refresh equipment catalog if released
+                    await loadBookings(true);
+                    await loadAdminCatalog();
+                } else {
+                    alert(data.message || 'Failed to update status.');
+                    loadBookings(true);
+                }
+            } catch (err) {
+                console.error('Status update failed:', err);
+                alert('Server error while updating booking status.');
+            }
+        }
+
+        document.getElementById('inventoryFilter').addEventListener('change', renderAdminCatalog);
+        ['historySearch', 'historyFrom', 'historyTo', 'historyStatus'].forEach(id => document.getElementById(id).addEventListener('input', renderHistory));
+
+        // Initial Boot
+        loadAdminCatalog();
+        loadBookings();
+
+        // Polling loop every 5 seconds for live real-time booking updates
+        setInterval(() => {
+            loadBookings();
+            loadAdminCatalog();
+        }, 5000);
+
+        window.addEventListener('focus', () => {
+            loadBookings();
+            loadAdminCatalog();
+        });
+    </script>
+</body>
+</html>

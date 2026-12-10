@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frame & Lens | Professional Equipment Rental</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #0d0d0d;
+            color: #ffffff;
+            line-height: 1.5;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background-color: #0d0d0d;
+            border-bottom: 1px solid #1f1f1f;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            font-family: 'Georgia', serif;
+        }
+
+        .logo span {
+            color: #d4af37;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #a0a0a0;
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover, nav a.active {
+            color: #ffffff;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-greeting {
+            font-size: 0.85rem;
+            color: #d4a359;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-signin {
+            background-color: #d4a359;
+            color: #0d0d0d;
+            padding: 8px 18px;
+            border-radius: 2px;
+            border: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-signin:hover {
+            background-color: #c49349;
+        }
+
+        .hero {
+            position: relative;
+            padding: 100px 60px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(180deg, rgba(13,13,13,0.3) 0%, rgba(13,13,13,1) 100%),
+                        url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+            border-bottom: 1px solid #1f1f1f;
+        }
+
+        .hero-left {
+            max-width: 500px;
+        }
+
+        .hero-subtitle {
+            color: #d4a359;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .hero-title {
+            font-family: 'Georgia', serif;
+            font-size: 3.8rem;
+            line-height: 1.05;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .hero-title i {
+            font-style: italic;
+            color: #d4a359;
+        }
+
+        .hero-desc {
+            color: #888;
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            background-color: #d4a359;
+            color: #0d0d0d;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 2px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #ffffff;
+            padding: 14px 28px;
+            border: 1px solid #333;
+            border-radius: 2px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background-color: #222;
+            border: 1px solid #222;
+            width: 360px;
+        }
+
+        .stat-box {
+            background-color: #121212;
+            padding: 25px;
+        }
+
+        .stat-num {
+            font-family: 'Georgia', serif;
+            font-size: 2rem;
+            color: #d4a359;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        .inventory-section {
+            padding: 60px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-family: 'Georgia', serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+        }
+
+        .section-subtitle {
+            color: #888;
+            font-size: 0.85rem;
+            max-width: 300px;
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .tab {
+            padding: 8px 20px;
+            background-color: transparent;
+            border: 1px solid #222;
+            color: #888;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .tab.active {
+            background-color: #d4a359;
+            color: #0d0d0d;
+            border-color: #d4a359;
+            font-weight: 700;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #141414;
+            border: 1px solid #1f1f1f;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .card-image-box {
+            position: relative;
+            height: 220px;
+            background-color: #1a1a1a;
+            overflow: hidden;
+        }
+
+        .card-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .badge {
+            position: absolute;
+            top: 12px;
+            padding: 4px 10px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .badge-status {
+            left: 12px;
+            background-color: #d4a359;
+            color: #0d0d0d;
+        }
+
+        .badge-status.rented {
+            background-color: #333;
+            color: #888;
+        }
+
+        .badge-type {
+            right: 12px;
+            background-color: rgba(0,0,0,0.6);
+            color: #aaa;
+            border: 1px solid #333;
+        }
+
+        .card-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-category {
+            font-size: 0.65rem;
+            color: #d4a359;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .card-title {
+            font-family: 'Georgia', serif;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .rating {
+            color: #d4a359;
+            font-size: 0.75rem;
+            margin-bottom: 15px;
+        }
+
+        .rating span {
+            color: #666;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid #1f1f1f;
+        }
+
+        .price-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .price span {
+            font-size: 0.75rem;
+            color: #666;
+            font-weight: 400;
+        }
+
+        .btn-reserve {
+            background-color: #d4a359;
+            color: #0d0d0d;
+            border: 1px solid #d4a359;
+            padding: 10px 18px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-reserve:hover:not(.disabled) {
+            background-color: #f6d99f;
+            border-color: #f6d99f;
+            transform: translateY(-1px);
+        }
+
+        .btn-reserve.in-cart {
+            background-color: rgba(212, 163, 89, 0.15);
+            color: #f6d99f;
+            border: 1px solid #d4a359;
+        }
+
+        .btn-reserve.in-cart:hover {
+            background-color: #d4a359;
+            color: #0d0d0d;
+        }
+
+        .btn-reserve.disabled {
+            background-color: #222;
+            color: #555;
+            border-color: #222;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .banner-process {
+            background-color: #0a0a0a;
+            border-top: 1px solid #1f1f1f;
+            padding: 80px 60px;
+            scroll-margin-top: 90px;
+        }
+
+        .process-sub {
+            color: #d4a359;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .process-title {
+            font-family: 'Georgia', serif;
+            font-size: 2.7rem;
+            font-weight: 400;
+            margin-bottom: 14px;
+        }
+
+        .process-intro, .info-copy {
+            color: #888;
+            max-width: 680px;
+            line-height: 1.7;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 36px;
+        }
+
+        .process-step {
+            min-height: 190px;
+            padding: 24px;
+            background-color: #121212;
+            border: 1px solid #242424;
+        }
+
+        .step-number {
+            color: #d4a359;
+            font-family: 'Georgia', serif;
+            font-size: 1.5rem;
+            margin-bottom: 18px;
+        }
+
+        .process-step h3, .info-card h3 {
+            font-family: 'Georgia', serif;
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+
+        .process-step p, .info-card p {
+            color: #888;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .id-notice {
+            margin-top: 18px;
+            padding: 18px 20px;
+            border-left: 3px solid #d4a359;
+            background: #141414;
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        .id-notice strong {
+            color: #fff;
+        }
+
+        .info-section {
+            padding: 76px 60px;
+            border-top: 1px solid #1f1f1f;
+            scroll-margin-top: 90px;
+        }
+
+        .info-section .process-title {
+            margin-bottom: 14px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        .info-card {
+            padding: 24px;
+            background-color: #121212;
+            border: 1px solid #242424;
+        }
+
+        .text-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #d4a359;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .text-link:hover {
+            color: #f0c779;
+        }
+
+        @media (max-width: 800px) {
+            header {
+                padding: 16px 24px;
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+
+            nav {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                gap: 18px;
+                flex-wrap: wrap;
+            }
+
+            .hero, .inventory-section, .info-section, .banner-process {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 36px;
+            }
+
+            .hero-stats {
+                width: 100%;
+            }
+
+            .process-steps {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 520px) {
+            .hero {
+                padding-top: 64px;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .hero-buttons {
+                flex-wrap: wrap;
+            }
+
+            .section-header {
+                display: block;
+            }
+
+            .section-subtitle {
+                margin-top: 12px;
+            }
+
+            .category-tabs {
+                flex-wrap: wrap;
+            }
+
+            .process-title {
+                font-size: 2.2rem;
+            }
+
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+        /* ============================================================
+           CART DRAWER & CHECKOUT STYLES
+           ============================================================ */
+        .btn-cart {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 163, 89, 0.12);
+            color: #f6d99f;
+            border: 1px solid rgba(212, 163, 89, 0.4);
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-cart:hover {
+            background: #d4a359;
+            color: #0d0d0d;
+            border-color: #d4a359;
+            transform: translateY(-1px);
+        }
+        .cart-badge {
+            background: #d4a359;
+            color: #0d0d0d;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 12px;
+            min-width: 18px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+        .btn-cart:hover .cart-badge {
+            background: #0d0d0d;
+            color: #d4a359;
+        }
+
+        .cart-float-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #d4a359;
+            color: #0d0d0d;
+            border: none;
+            border-radius: 50px;
+            padding: 13px 22px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6), 0 0 20px rgba(212,163,89,0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 999;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .cart-float-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 14px 35px rgba(0,0,0,0.7), 0 0 25px rgba(212,163,89,0.45);
+        }
+
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(6px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        .cart-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            max-width: 480px;
+            height: 100vh;
+            background: #141416;
+            border-left: 1px solid #2a2a30;
+            box-shadow: -15px 0 40px rgba(0,0,0,0.7);
+            z-index: 1001;
+            transform: translateX(100%);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-drawer.open {
+            transform: translateX(0);
+        }
+
+        .cart-header {
+            padding: 22px 26px;
+            border-bottom: 1px solid #24242a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #18181c;
+        }
+        .cart-header-title {
+            font-family: 'Georgia', serif;
+            font-size: 1.35rem;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .cart-header-title span {
+            color: #d4a359;
+            font-size: 0.95rem;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-weight: 500;
+        }
+        .btn-close-cart {
+            background: transparent;
+            border: 1px solid #333;
+            color: #aaa;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s ease;
+        }
+        .btn-close-cart:hover {
+            border-color: #d4a359;
+            color: #fff;
+            transform: rotate(90deg);
+        }
+
+        .cart-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 22px 24px;
+        }
+
+        .cart-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .cart-item-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px;
+            background: #1a1a20;
+            border: 1px solid #2c2c34;
+            border-radius: 8px;
+            position: relative;
+            transition: border-color 0.2s ease;
+        }
+        .cart-item-card:hover {
+            border-color: rgba(212, 163, 89, 0.4);
+        }
+        .cart-item-img {
+            width: 64px;
+            height: 64px;
+            object-fit: cover;
+            border-radius: 6px;
+            background: #0f0f12;
+            border: 1px solid #282830;
+            flex-shrink: 0;
+        }
+        .cart-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .cart-item-category {
+            font-size: 0.65rem;
+            color: #d4a359;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+        .cart-item-name {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #fff;
+            margin: 2px 0 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .cart-item-price {
+            font-size: 0.85rem;
+            color: #ccc;
+            font-weight: 700;
+        }
+        .btn-remove-item {
+            background: transparent;
+            border: none;
+            color: #777;
+            cursor: pointer;
+            font-size: 0.8rem;
+            padding: 6px;
+            border-radius: 4px;
+            transition: color 0.2s ease;
+        }
+        .btn-remove-item:hover {
+            color: #ff5c5c;
+        }
+
+        .cart-empty-view {
+            text-align: center;
+            padding: 60px 20px;
+            color: #777;
+        }
+        .cart-empty-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            opacity: 0.6;
+        }
+        .cart-empty-view h3 {
+            color: #eee;
+            font-size: 1.15rem;
+            font-family: 'Georgia', serif;
+            margin-bottom: 8px;
+        }
+        .cart-empty-view p {
+            font-size: 0.85rem;
+            max-width: 260px;
+            margin: 0 auto 20px;
+            line-height: 1.5;
+        }
+
+        .cart-footer {
+            padding: 20px 24px;
+            border-top: 1px solid #24242a;
+            background: #18181c;
+            overflow-y: auto;
+            max-height: 55vh;
+        }
+        .cart-summary-box {
+            background: #121215;
+            border: 1px solid #282830;
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #aaa;
+            margin-bottom: 8px;
+        }
+        .summary-row.total-row {
+            border-top: 1px dashed #333;
+            padding-top: 10px;
+            margin-top: 10px;
+            margin-bottom: 0;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        .total-price-tag {
+            color: #d4a359;
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .duration-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-stepper {
+            background: #25252d;
+            border: 1px solid #3c3c46;
+            color: #fff;
+            width: 26px;
+            height: 26px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .btn-stepper:hover {
+            border-color: #d4a359;
+            color: #d4a359;
+        }
+        .stepper-val {
+            font-weight: 700;
+            color: #fff;
+            min-width: 24px;
+            text-align: center;
+        }
+
+        .checkout-form-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #d4a359;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .checkout-field {
+            margin-bottom: 12px;
+        }
+        .checkout-field label {
+            display: block;
+            font-size: 0.72rem;
+            color: #999;
+            margin-bottom: 5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .checkout-field input, .checkout-field textarea {
+            width: 100%;
+            padding: 10px 12px;
+            background: #101014;
+            border: 1px solid #333844;
+            color: #fff;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .checkout-field input:focus, .checkout-field textarea:focus {
+            border-color: #d4a359;
+            box-shadow: 0 0 0 2px rgba(212, 163, 89, 0.2);
+        }
+        .checkout-field textarea {
+            resize: vertical;
+            min-height: 48px;
+        }
+
+        .btn-confirm-booking {
+            width: 100%;
+            background: linear-gradient(135deg, #f6d99f, #d4a359);
+            color: #120e06;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 8px 20px rgba(212, 163, 89, 0.2);
+            margin-top: 14px;
+        }
+        .btn-confirm-booking:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(212, 163, 89, 0.35);
+        }
+        .btn-confirm-booking:disabled {
+            background: #282830;
+            color: #666;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .booking-success-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .booking-success-modal.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .success-card {
+            background: #181920;
+            border: 1px solid rgba(212, 163, 89, 0.4);
+            border-radius: 16px;
+            max-width: 480px;
+            width: 100%;
+            padding: 34px 28px;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.8), 0 0 30px rgba(212,163,89,0.15);
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+        .booking-success-modal.open .success-card {
+            transform: scale(1);
+        }
+        .success-icon-badge {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(212, 163, 89, 0.15);
+            border: 2px solid #d4a359;
+            color: #d4a359;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+        }
+        .success-card h2 {
+            font-family: 'Georgia', serif;
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+        }
+        .success-card p {
+            color: #999;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        .booking-receipt-box {
+            background: #111216;
+            border: 1px solid #282832;
+            border-radius: 8px;
+            padding: 14px 18px;
+            text-align: left;
+            margin-bottom: 22px;
+            font-size: 0.82rem;
+        }
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            color: #aaa;
+        }
+        .receipt-row strong {
+            color: #fff;
+        }
+        .btn-done-booking {
+            background: #d4a359;
+            color: #0d0d0d;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .btn-done-booking:hover {
+            background: #c49349;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Frame<span>&</span>Lens</div>
+        <nav>
+            <a href="#inventory" class="active">Equipment</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#about">About</a>
+        </nav>
+        <div class="nav-right">
+            <button id="openCartBtn" onclick="window.location.href='cart.html'" class="btn-cart" type="button" aria-label="View rental cart">
+                <span>🛒</span>
+                <span>Cart</span>
+                <span id="cartCountBadge" class="cart-badge">0</span>
+            </button>
+            <span id="userGreeting" class="user-greeting"></span>
+            <button onclick="logout()" class="btn-signin">Sign Out</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-left">
+            <div class="hero-subtitle">Professional Equipment Rental</div>
+            <h1 class="hero-title">Rent the gear that <i>moves</i> you.</h1>
+            <p class="hero-desc">From Sony mirrorless to cinema lenses — rent professional cameras and accessories by the day, weekend, or week. No membership required.</p>
+            <div class="hero-buttons">
+                <a href="#inventory" class="btn-primary">Browse Equipment</a>
+                <a href="#how-it-works" class="btn-secondary">How It Works</a>
+            </div>
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat-box">
+                <div class="stat-num">600+</div>
+                <div class="stat-label">Items in Stock</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num">4.9★</div>
+                <div class="stat-label">Average Rating</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num">24h</div>
+                <div class="stat-label">Delivery Window</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num">3yr</div>
+                <div class="stat-label">In Business</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="inventory-section" id="inventory">
+        <div class="section-header">
+            <div>
+                <div class="hero-subtitle">Our Inventory</div>
+                <h2 class="section-title">Equipment for every type of shoot</h2>
+            </div>
+            <p class="section-subtitle">All equipment is professionally serviced between rentals and ships in protective cases.</p>
+        </div>
+
+        <div class="category-tabs">
+            <button class="tab active" type="button" data-category="All" aria-pressed="true">All</button>
+            <button class="tab" type="button" data-category="Cameras" aria-pressed="false">Cameras</button>
+            <button class="tab" type="button" data-category="Lenses" aria-pressed="false">Lenses</button>
+            <button class="tab" type="button" data-category="Lighting" aria-pressed="false">Lighting</button>
+            <button class="tab" type="button" data-category="Tripods" aria-pressed="false">Tripods</button>
+            <button class="tab" type="button" data-category="Audio" aria-pressed="false">Audio</button>
+        </div>
+
+        <div class="equipment-grid" id="catalog"></div>
+    </section>
+
+    <section class="banner-process" id="how-it-works">
+        <div class="process-sub">The Process</div>
+        <h2 class="process-title">From order to return, made simple</h2>
+        <p class="process-intro">Choose the equipment you need, get your rental confirmed, collect it with your ID, and return it when your rental is complete.</p>
+        <div class="process-steps">
+            <article class="process-step">
+                <div class="step-number">01</div>
+                <h3>Place your order</h3>
+                <p>Browse the equipment and daily prices above. Choose an available item and select <strong>Reserve</strong> to request it.</p>
+            </article>
+            <article class="process-step">
+                <div class="step-number">02</div>
+                <h3>Wait for confirmation</h3>
+                <p>The rental team confirms your request and arranges the collection details with you before you come in.</p>
+            </article>
+            <article class="process-step">
+                <div class="step-number">03</div>
+                <h3>Collect your equipment</h3>
+                <p>Come at the agreed time, show a valid photo ID, and check your equipment before you leave.</p>
+            </article>
+            <article class="process-step">
+                <div class="step-number">04</div>
+                <h3>Return your rental</h3>
+                <p>Return the equipment by the agreed return time, with all included accessories, so it is ready for its next rental.</p>
+            </article>
+        </div>
+        <p class="id-notice"><strong>Bring a valid photo ID when collecting.</strong> Your ID is checked to verify the rental and handed straight back to you; we do not keep your ID card.</p>
+    </section>
+
+    <section class="info-section" id="pricing">
+        <div class="process-sub">Clear daily rates</div>
+        <h2 class="process-title">Pricing</h2>
+        <p class="info-copy">Each equipment card shows its rental price per day. Select your gear from the inventory and confirm the rental dates and total with the team when your request is confirmed.</p>
+        <div class="info-grid">
+            <article class="info-card">
+                <h3>See the rate upfront</h3>
+                <p>Daily prices are shown on each item in the equipment catalog, so you can compare options before reserving.</p>
+            </article>
+            <article class="info-card">
+                <h3>Choose the right kit</h3>
+                <p>Filter the catalog by cameras, lenses, lighting, tripods, or audio to find the gear you need.</p>
+            </article>
+            <article class="info-card">
+                <h3>Confirm your rental</h3>
+                <p>Ask the rental team to confirm your rental period and final total before collection.</p>
+            </article>
+        </div>
+        <a class="text-link" href="#inventory">Browse equipment</a>
+    </section>
+
+    <section class="info-section" id="about">
+        <div class="process-sub">About Frame &amp; Lens</div>
+        <h2 class="process-title">Professional gear for your next shoot</h2>
+        <p class="info-copy">Frame &amp; Lens makes professional photography and video equipment available to rent by the day. Browse the current catalog, check availability, and reserve the kit that fits your shoot—without buying equipment you only need temporarily.</p>
+        <a class="text-link" href="#inventory">Explore the inventory</a>
+    </section>
+
+    <script>
+        let allEquipment = [];
+        let currentFilter = 'All';
+        let catalogLoading = false;
+        let cart = [];
+        let rentalDays = 1;
+
+        const rupeeFormatter = new Intl.NumberFormat('en-IN', {
+            style: 'currency',
+            currency: 'INR',
+            maximumFractionDigits: 0
+        });
+
+        // Initialize User Session
+        const activeUserData = localStorage.getItem('activeUser');
+        let activeUserObj = null;
+        if (activeUserData) {
+            try {
+                activeUserObj = JSON.parse(activeUserData);
+                document.getElementById('userGreeting').innerText = `Welcome, ${activeUserObj.username}`;
+                if (activeUserObj.fullName) {
+                    const nameInput = document.getElementById('cartCustomerName');
+                    if (nameInput) nameInput.value = activeUserObj.fullName;
+                }
+            } catch (e) {
+                console.warn('Error parsing activeUser:', e);
+            }
+        } else {
+            const greeting = document.getElementById('userGreeting');
+            if (greeting) greeting.innerHTML = `<a href="/index.html" style="color:#d4a359; text-decoration:none; font-weight:600;">Guest</a>`;
+            const authBtn = document.querySelector('.btn-signin');
+            if (authBtn) {
+                authBtn.innerText = 'Sign In';
+                authBtn.onclick = () => window.location.href = 'index.html';
+            }
+        }
+
+        async function logout() {
+            try { await fetch('api/logout', { method: 'POST', credentials: 'same-origin' }); } catch (error) { console.warn('Server logout failed:', error); }
+            localStorage.removeItem('activeUser');
+            window.location.href = 'index.html';
+        }
+
+        // Initialize Cart from localStorage
+        try {
+            const savedCart = localStorage.getItem('cameraRentalCart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+            }
+        } catch (e) {
+            cart = [];
+        }
+
+        function saveCart() {
+            localStorage.setItem('cameraRentalCart', JSON.stringify(cart));
+            updateCartBadges();
+        }
+
+        function updateCartBadges() {
+            const count = cart.length;
+            const badge1 = document.getElementById('cartCountBadge');
+            const badge2 = document.getElementById('cartFloatBadge');
+            const headerCount = document.getElementById('cartHeaderCount');
+            if (badge1) badge1.innerText = count;
+            if (badge2) badge2.innerText = count;
+            if (headerCount) headerCount.innerText = `(${count} item${count === 1 ? '' : 's'})`;
+        }
+
+        const stockImages = [
+            "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=600&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?q=80&w=600&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1512790182412-b19e6d62bc39?q=80&w=600&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1617005082133-548c4dd27f35?q=80&w=600&auto=format&fit=crop"
+        ];
+
+        async function loadCatalog() {
+            if (catalogLoading) return;
+            catalogLoading = true;
+            try {
+                const res = await fetch('api/cameras');
+                if (!res.ok) throw new Error('Inventory request failed.');
+                allEquipment = await res.json();
+                
+                // Clean cart if any item in cart is already marked rented by someone else
+                let cleaned = false;
+                cart = cart.filter(cartItem => {
+                    const serverItem = allEquipment.find(c => c.id === cartItem.id);
+                    if (serverItem && serverItem.isRented) {
+                        cleaned = true;
+                        return false;
+                    }
+                    return true;
+                });
+                if (cleaned) {
+                    saveCart();
+                }
+
+                renderFilteredCatalog();
+                renderCart();
+            } catch (err) {
+                console.error("Failed to load inventory:", err);
+            } finally {
+                catalogLoading = false;
+            }
+        }
+
+        function filterCategory(category, buttonEl) {
+            currentFilter = category;
+            
+            document.querySelectorAll('.tab').forEach(t => {
+                const isActive = t === buttonEl;
+                t.classList.toggle('active', isActive);
+                t.setAttribute('aria-pressed', String(isActive));
+            });
+
+            renderFilteredCatalog();
+        }
+
+        function normalizeCategory(category) {
+            const value = String(category || '').trim().toLowerCase();
+            const aliases = {
+                all: 'all',
+                camera: 'cameras',
+                cameras: 'cameras',
+                lens: 'lenses',
+                lenses: 'lenses',
+                light: 'lighting',
+                lights: 'lighting',
+                lighting: 'lighting',
+                tripod: 'tripods',
+                tripods: 'tripods',
+                audio: 'audio'
+            };
+            return aliases[value] || value;
+        }
+
+        function renderFilteredCatalog() {
+            const catalogContainer = document.getElementById('catalog');
+            if (!catalogContainer) return;
+            catalogContainer.innerHTML = '';
+
+            const selectedCategory = normalizeCategory(currentFilter);
+            const itemsToDisplay = selectedCategory === 'all'
+                ? allEquipment 
+                : allEquipment.filter(item => normalizeCategory(item.category) === selectedCategory);
+
+            if (itemsToDisplay.length === 0) {
+                catalogContainer.innerHTML = `<p style="color:#666; grid-column: 1/-1;">No equipment available in this category.</p>`;
+                return;
+            }
+
+            itemsToDisplay.forEach((c, index) => {
+                const imgSrc = c.imageUrl || stockImages[index % stockImages.length];
+                const isAvailable = !c.isRented;
+                const isInCart = cart.some(item => item.id === c.id);
+
+                let actionButtonHtml = '';
+                if (!isAvailable) {
+                    actionButtonHtml = `<button class="btn-reserve disabled" disabled type="button">Unavailable</button>`;
+                } else if (isInCart) {
+                    actionButtonHtml = `<button class="btn-reserve in-cart" onclick="openCart()" type="button">In Cart ✓</button>`;
+                } else {
+                    actionButtonHtml = `<button class="btn-reserve" onclick="addToCart(${c.id})" type="button">Add to Cart</button>`;
+                }
+
+                catalogContainer.innerHTML += `
+                    <div class="card">
+                        <div class="card-image-box">
+                            <span class="badge badge-status ${isAvailable ? '' : 'rented'}">
+                                ${isAvailable ? 'Available to rent' : 'Unavailable'}
+                            </span>
+                            <span class="badge badge-type">${c.category || 'Gear'}</span>
+                            <img src="${imgSrc}" alt="${c.name}">
+                        </div>
+                        <div class="card-body">
+                            <div class="card-category">${c.category || 'Equipment'}</div>
+                            <div class="card-title">${c.name}</div>
+                            <div class="rating">★★★★★ <span>4.9 (100+)</span></div>
+                            <div class="card-footer">
+                                <div class="price-box">
+                                    <div class="price">${rupeeFormatter.format(c.price)} <span>/day</span></div>
+                                </div>
+                                ${actionButtonHtml}
+                            </div>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        // CART INTERACTIONS
+        function addToCart(cameraId) {
+            const camera = allEquipment.find(c => c.id === cameraId);
+            if (!camera || camera.isRented) {
+                alert('This item is currently unavailable.');
+                return;
+            }
+            if (cart.some(item => item.id === cameraId)) {
+                return;
+            }
+            cart.push({
+                id: camera.id,
+                name: camera.name,
+                category: camera.category,
+                price: Number(camera.price),
+                imageUrl: camera.imageUrl || ''
+            });
+            saveCart();
+            renderFilteredCatalog();
+        }
+
+        function removeFromCart(cameraId) {
+            cart = cart.filter(item => item.id !== cameraId);
+            saveCart();
+            renderFilteredCatalog();
+            renderCart();
+        }
+
+        function openCart() {
+            window.location.href = 'cart.html';
+        }
+
+        function closeCart() {
+            document.getElementById('cartDrawer').classList.remove('open');
+            document.getElementById('cartOverlay').classList.remove('open');
+        }
+
+        function changeRentalDays(delta) {
+            rentalDays = Math.max(1, Math.min(30, rentalDays + delta));
+            renderCartSummary();
+        }
+
+        function renderCartSummary() {
+            const daysEl = document.getElementById('rentalDaysDisplay');
+            const dailyRateEl = document.getElementById('cartDailyRateDisplay');
+            const totalEl = document.getElementById('cartTotalDisplay');
+
+            const dailyTotal = cart.reduce((sum, item) => sum + Number(item.price || 0), 0);
+            const grandTotal = dailyTotal * rentalDays;
+
+            if (daysEl) daysEl.innerText = rentalDays;
+            if (dailyRateEl) dailyRateEl.innerText = rupeeFormatter.format(dailyTotal);
+            if (totalEl) totalEl.innerText = rupeeFormatter.format(grandTotal);
+        }
+
+        function renderCart() {
+            updateCartBadges();
+            const container = document.getElementById('cartItemsContainer');
+            const emptyView = document.getElementById('cartEmptyView');
+            const footerSection = document.getElementById('cartFooterSection');
+
+            if (!container || !emptyView || !footerSection) return;
+
+            if (cart.length === 0) {
+                container.innerHTML = '';
+                emptyView.style.display = 'block';
+                footerSection.style.display = 'none';
+                return;
+            }
+
+            emptyView.style.display = 'none';
+            footerSection.style.display = 'block';
+
+            container.innerHTML = cart.map((item, idx) => {
+                const img = item.imageUrl || stockImages[idx % stockImages.length];
+                return `
+                    <div class="cart-item-card">
+                        <img src="${img}" alt="${item.name}" class="cart-item-img">
+                        <div class="cart-item-info">
+                            <div class="cart-item-category">${item.category || 'Gear'}</div>
+                            <div class="cart-item-name" title="${item.name}">${item.name}</div>
+                            <div class="cart-item-price">${rupeeFormatter.format(item.price)} <span style="font-size:0.75rem; color:#777; font-weight:normal;">/day</span></div>
+                        </div>
+                        <button class="btn-remove-item" onclick="removeFromCart(${item.id})" type="button" title="Remove item">✕</button>
+                    </div>`;
+            }).join('');
+
+            renderCartSummary();
+
+            // Pre-fill user name if logged in
+            if (activeUserObj && activeUserObj.fullName) {
+                const nameInput = document.getElementById('cartCustomerName');
+                if (nameInput && !nameInput.value) {
+                    nameInput.value = activeUserObj.fullName;
+                }
+            }
+        }
+
+        // CHECKOUT & CONFIRM BOOKING
+        async function submitBooking() {
+            if (cart.length === 0) {
+                alert('Your cart is empty. Please add items to rent.');
+                return;
+            }
+
+            const name = document.getElementById('cartCustomerName').value.trim();
+            const phone = document.getElementById('cartPhone').value.trim();
+            const email = document.getElementById('cartEmail').value.trim();
+            const notes = document.getElementById('cartNotes').value.trim();
+
+            if (!name) {
+                alert('Please provide your full name.');
+                document.getElementById('cartCustomerName').focus();
+                return;
+            }
+
+            // Phone validation
+            if (!phone || phone.replace(/\D/g, '').length < 7) {
+                alert('Please enter a valid phone number (at least 7-10 digits).');
+                document.getElementById('cartPhone').focus();
+                return;
+            }
+
+            // Email validation
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email || !emailPattern.test(email)) {
+                alert('Please enter a valid email address.');
+                document.getElementById('cartEmail').focus();
+                return;
+            }
+
+            const cameraIds = cart.map(i => i.id).join(',');
+            const formData = `customerName=${encodeURIComponent(name)}&phone=${encodeURIComponent(phone)}&email=${encodeURIComponent(email)}&days=${encodeURIComponent(rentalDays)}&cameraIds=${encodeURIComponent(cameraIds)}&notes=${encodeURIComponent(notes)}`;
+
+            const submitBtn = document.getElementById('btnConfirmBooking');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span>⏳</span> Confirming Booking...`;
+
+            try {
+                const res = await fetch('api/bookings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: formData
+                });
+
+                const data = await res.json();
+
+                if (res.ok && data.status === 'success') {
+                    // Show receipt modal
+                    showBookingSuccess(data, name, phone, email, rentalDays);
+                    
+                    // Clear cart
+                    cart = [];
+                    saveCart();
+                    closeCart();
+                    
+                    // Refresh catalog
+                    await loadCatalog();
+                } else {
+                    alert(data.message || 'Booking could not be confirmed. Please check availability.');
+                }
+            } catch (err) {
+                console.error("Booking failed:", err);
+                alert('Unable to connect to the server to confirm your booking. Please try again.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<span>🔒</span> Confirm Booking`;
+            }
+        }
+
+        function showBookingSuccess(data, name, phone, email, days) {
+            document.getElementById('receiptBookingId').innerText = `#BK-${data.bookingId || 'CONFIRMED'}`;
+            document.getElementById('receiptCustomerName').innerText = name;
+            document.getElementById('receiptPhone').innerText = phone;
+            document.getElementById('receiptEmail').innerText = email;
+            document.getElementById('receiptDuration').innerText = `${days} Day(s) (${data.itemCount || cart.length} item(s))`;
+            document.getElementById('receiptTotal').innerText = rupeeFormatter.format(data.totalAmount || 0);
+
+            document.getElementById('bookingSuccessModal').classList.add('open');
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('bookingSuccessModal').classList.remove('open');
+        }
+
+        document.querySelector('.category-tabs').addEventListener('click', event => {
+            const button = event.target.closest('.tab');
+            if (button) filterCategory(button.dataset.category, button);
+        });
+
+        // Initial setup
+        updateCartBadges();
+        loadCatalog();
+        window.addEventListener('focus', loadCatalog);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) loadCatalog();
+        });
+        setInterval(loadCatalog, 5000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Build output and compiled Java classes
+/bin/
+/target/
+*.class
+
+# Local Tomcat runtime, deployment artifacts, and logs
+/tomcat-base/
+*.log
+
+# Local preferences and vendored runtime libraries
+/tmp-jshell-prefs/
+/lib/

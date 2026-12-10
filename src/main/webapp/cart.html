@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Rental Cart | Frame &amp; Lens</title>
+  <style>
+    :root{color-scheme:dark;--gold:#d4a359;--bg:#0d0d0d;--panel:#171717;--muted:#aaa}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:16px/1.5 'Segoe UI',sans-serif}
+    header{display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,20px);border-bottom:1px solid #292929}
+    .logo{font:700 1.3rem Georgia,serif}.logo span{color:var(--gold)}a{color:var(--gold)}main{width:min(1000px,92vw);margin:48px auto}
+    h1{font:500 clamp(2rem,5vw,3rem) Georgia,serif;margin:0 0 8px}.muted{color:var(--muted)}.items{display:grid;gap:12px;margin:28px 0}
+    .item{display:flex;align-items:center;gap:18px;padding:14px;background:var(--panel);border:1px solid #292929}.item img{width:92px;height:76px;object-fit:cover;background:#222}
+    .item-info{flex:1}.item-info h2{font-size:1rem;margin:0}.item-info p{margin:4px 0;color:var(--muted)}button{border:0;cursor:pointer;font:inherit}
+    .remove{background:transparent;color:#ff9e91;padding:8px}.empty{padding:40px;text-align:center;background:var(--panel);color:var(--muted)}
+    .checkout{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;margin-top:28px}.panel{padding:22px;background:var(--panel);border:1px solid #292929}
+    label{display:block;margin:12px 0 5px;color:#ddd;font-size:.9rem}input,textarea{width:100%;padding:11px;background:#101010;color:white;border:1px solid #444;border-radius:3px;font:inherit}
+    textarea{min-height:90px;resize:vertical}.days{display:flex;align-items:center;gap:16px;margin:16px 0}.step{width:34px;height:34px;background:#333;color:white;border-radius:3px}
+    .summary{display:flex;justify-content:space-between;margin:12px 0}.total{border-top:1px solid #444;padding-top:14px;font-size:1.15rem;color:var(--gold)}
+    .confirm{width:100%;padding:13px;margin-top:16px;background:var(--gold);color:#111;font-weight:700}.confirm:disabled{opacity:.6;cursor:wait}.message{margin-top:14px;color:var(--gold)}
+    @media(max-width:700px){.checkout{grid-template-columns:1fr}.item img{width:66px;height:66px}}
+  </style>
+</head>
+<body>
+  <header><div class="logo">Frame<span>&amp;</span>Lens</div><a href="user.html">← Continue browsing</a></header>
+  <main>
+    <h1>Your rental cart</h1><p class="muted">Review your equipment and send your booking request.</p>
+    <div id="items" class="items"></div>
+    <section id="checkout" class="checkout" hidden>
+      <form id="bookingForm" class="panel">
+        <h2>Booking details</h2>
+        <label for="customerName">Full name</label><input id="customerName" required minlength="2">
+        <label for="phone">Phone number</label><input id="phone" type="tel" required>
+        <label for="email">Email address</label><input id="email" type="email" required>
+        <label for="notes">Rental notes (optional)</label><textarea id="notes"></textarea>
+        <button class="confirm" id="confirmButton">Confirm booking</button><div id="message" class="message" role="status"></div>
+      </form>
+      <aside class="panel">
+        <h2>Order summary</h2>
+        <div class="days"><span>Rental days</span><button id="less" class="step" type="button" aria-label="Reduce days">−</button><strong id="days">1</strong><button id="more" class="step" type="button" aria-label="Add a day">+</button></div>
+        <div class="summary"><span>Daily rate</span><strong id="daily">₹0</strong></div>
+        <div class="summary total"><span>Total</span><strong id="total">₹0</strong></div>
+      </aside>
+    </section>
+  </main>
+  <script>
+    const format = new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
+    let cart=[]; let rentalDays=1;
+    try { cart=JSON.parse(localStorage.getItem('cameraRentalCart')||'[]'); if(!Array.isArray(cart)) cart=[]; } catch { cart=[]; }
+    const safe = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const persist=()=>localStorage.setItem('cameraRentalCart',JSON.stringify(cart));
+    const dailyRate=()=>cart.reduce((sum,item)=>sum+Number(item.price||0),0);
+    function render(){
+      const host=document.getElementById('items');
+      if(!cart.length){host.innerHTML='<div class="empty"><h2>Your cart is empty</h2><p>Add equipment from the catalog to start a booking.</p><a href="user.html">Browse equipment</a></div>';document.getElementById('checkout').hidden=true;return;}
+      document.getElementById('checkout').hidden=false;
+      host.innerHTML=cart.map((item,index)=>`<article class="item"><img src="${safe(item.imageUrl||'')}" alt="${safe(item.name)}"><div class="item-info"><h2>${safe(item.name)}</h2><p>${safe(item.category||'Equipment')} · ${format.format(Number(item.price)||0)} / day</p></div><button class="remove" type="button" data-remove="${index}">Remove</button></article>`).join('');
+      document.getElementById('daily').textContent=format.format(dailyRate());
+      document.getElementById('total').textContent=format.format(dailyRate()*rentalDays);
+      document.getElementById('days').textContent=rentalDays;
+    }
+    document.getElementById('items').addEventListener('click',event=>{const index=event.target.dataset.remove;if(index===undefined)return;cart.splice(Number(index),1);persist();render();});
+    document.getElementById('less').onclick=()=>{rentalDays=Math.max(1,rentalDays-1);render();};
+    document.getElementById('more').onclick=()=>{rentalDays=Math.min(30,rentalDays+1);render();};
+    const activeUser=JSON.parse(localStorage.getItem('activeUser')||'null');
+    if(activeUser?.fullName)document.getElementById('customerName').value=activeUser.fullName;
+    document.getElementById('bookingForm').addEventListener('submit',async event=>{
+      event.preventDefault(); if(!cart.length)return;
+      const button=document.getElementById('confirmButton'), message=document.getElementById('message');
+      const phone=document.getElementById('phone').value.trim();
+      if(phone.replace(/\D/g,'').length<7){message.textContent='Enter a valid phone number.';return;}
+      const body=new URLSearchParams({customerName:document.getElementById('customerName').value.trim(),phone,email:document.getElementById('email').value.trim(),days:String(rentalDays),cameraIds:cart.map(item=>item.id).join(','),notes:document.getElementById('notes').value.trim()});
+      button.disabled=true;message.textContent='Sending booking request…';
+      try{const response=await fetch('api/bookings',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});const result=await response.json();if(!response.ok||result.status!=='success')throw new Error(result.message||'Booking could not be confirmed.');cart=[];persist();render();message.textContent=`Booking confirmed${result.bookingId?` (#BK-${result.bookingId})`:''}.`;}
+      catch(error){message.textContent=error.message||'Could not reach the server. Try again.';}
+      finally{button.disabled=false;}
+    });
+    render();
+  </script>
+</body>
+</html>
